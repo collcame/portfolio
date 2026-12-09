@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "programs": [
+    {
+      "id": "sheridan-bcs",
+      "institution": "Sheridan College",
+      "degree": "Bachelor of Computer Science",
+      "startYear": 2024,
+      "expectedGraduationYear": 2028,
+      "semesters": [
+        {
+          "number": 1,
+          "term": "Fall 2024",
+          "courses": []
+        }
+      ],
+      "gpa": "3.88 / 4.00"
+    }
+  ]
+}
