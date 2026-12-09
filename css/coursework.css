@@ -349,3 +349,94 @@
         font-size: 1.3rem;
     }
 }
+
+
+/* Semester Academic Performance */
+
+.semester-summary {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-left: 4px solid #0066cc;
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+}
+
+.semester-summary-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 20px;
+}
+
+.semester-primary-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.semester-primary-stats .program-stat-value {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: #0066cc;
+    line-height: 1.4;
+}
+
+.semester-secondary-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.semester-secondary-stats .program-stat-value {
+    color: #212529;
+    font-size: 1.35rem;
+}
+
+.semester-summary .program-stat-label {
+    display: block;
+    margin-top: 4px;
+    line-height: 1.5;
+}
+
+.semester-summary-note {
+    margin-top: 18px;
+    color: #6c757d;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .semester-summary {
+        padding: 22px;
+    }
+
+    .semester-secondary-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .semester-summary {
+        padding: 18px;
+    }
+
+    .semester-primary-stats {
+        gap: 12px;
+    }
+
+    .semester-primary-stats .program-stat-value {
+        font-size: 1.35rem;
+    }
+
+    .semester-secondary-stats .program-stat-value {
+        font-size: 1.2rem;
+    }
+
+    .semester-summary .program-stat-label {
+        font-size: 0.78rem;
+    }
+}

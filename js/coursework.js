@@ -244,6 +244,159 @@ function courseMatches(course, query, category) {
     return matchesSearch && matchesCategory;
 }
 
+
+function calculateSemesterStats(semester) {
+    const completed = semester.courses.filter(
+        course => course.status === "completed"
+    );
+
+    const graded = completed.filter(
+        course =>
+            typeof course.grade === "string" &&
+            /^\d+(\.\d+)?%$/.test(course.grade) &&
+            Number.isFinite(course.credits) &&
+            course.credits > 0
+    );
+
+    const gpaCourses = completed.filter(
+        course =>
+            Number.isFinite(course.gradePoints) &&
+            Number.isFinite(course.credits) &&
+            course.credits > 0
+    );
+
+    const grades = graded.map(
+        course => parseFloat(course.grade)
+    );
+
+    const gradedCredits = graded.reduce(
+        (sum, course) => sum + course.credits,
+        0
+    );
+
+    const weightedGrades = graded.reduce(
+        (sum, course) =>
+            sum + parseFloat(course.grade) * course.credits,
+        0
+    );
+
+    const gpaCredits = gpaCourses.reduce(
+        (sum, course) => sum + course.credits,
+        0
+    );
+
+    const totalGradePoints = gpaCourses.reduce(
+        (sum, course) => sum + course.gradePoints,
+        0
+    );
+
+    const completedCredits = completed.reduce(
+        (sum, course) =>
+            sum + (
+                Number.isFinite(course.credits)
+                    ? course.credits
+                    : 0
+            ),
+        0
+    );
+
+    return {
+        completedCourses: completed.length,
+        completedCredits,
+        gpa: gpaCredits > 0
+            ? totalGradePoints / gpaCredits
+            : null,
+        average: gradedCredits > 0
+            ? weightedGrades / gradedCredits
+            : null,
+        highest: grades.length > 0
+            ? Math.max(...grades)
+            : null,
+        lowest: grades.length > 0
+            ? Math.min(...grades)
+            : null
+    };
+}
+
+function createSemesterSummary(semester) {
+    const stats = calculateSemesterStats(semester);
+
+    const summary = createElement(
+        "div",
+        "semester-summary"
+    );
+
+    const heading = createElement(
+        "h3",
+        "semester-summary-title",
+        "Academic Performance"
+    );
+
+    summary.append(heading);
+
+    const primary = createElement(
+        "div",
+        "semester-primary-stats"
+    );
+
+    primary.append(
+        createStat(
+            stats.gpa !== null
+                ? `${stats.gpa.toFixed(2)} / 4.00`
+                : "—",
+            "Term GPA"
+        ),
+        createStat(
+            stats.average !== null
+                ? `${stats.average.toFixed(2)}%`
+                : "—",
+            "Weighted average"
+        )
+    );
+
+    const secondary = createElement(
+        "div",
+        "semester-secondary-stats"
+    );
+
+    secondary.append(
+        createStat(
+            stats.highest !== null
+                ? `${stats.highest}%`
+                : "—",
+            "Highest grade"
+        ),
+        createStat(
+            stats.lowest !== null
+                ? `${stats.lowest}%`
+                : "—",
+            "Lowest grade"
+        ),
+        createStat(
+            stats.completedCourses,
+            "Courses completed"
+        ),
+        createStat(
+            stats.completedCredits.toFixed(1),
+            "Completed course credits"
+        )
+    );
+
+    summary.append(primary, secondary);
+
+    if (semester.status !== "completed") {
+        summary.append(
+            createElement(
+                "p",
+                "semester-summary-note",
+                "Provisional statistics based on documented results."
+            )
+        );
+    }
+
+    return summary;
+}
+
 function renderCoursework() {
     courseworkList.replaceChildren();
 
@@ -298,7 +451,11 @@ function renderCoursework() {
                 visibleCount++;
             }
 
-            section.append(header, grid);
+            section.append(
+                header,
+                createSemesterSummary(semester),
+                grid
+            );
             courseworkList.append(section);
         }
     }

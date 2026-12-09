@@ -136,3 +136,41 @@ It is intended to serve as an ongoing professional portfolio beyond the original
 ## Copyright
 
 Copyright © 2026 Cameron Collins. All rights reserved.
+## Academic Coursework
+
+The portfolio includes a dedicated academic coursework catalogue
+documenting my Bachelor of Computer Science studies at Sheridan College.
+
+### Features
+
+- Semester-based course organization
+- Individual course grades and credit values
+- Detailed course descriptions and major topics
+- Learning outcomes and practical competencies
+- Technologies and tools covered
+- Expandable course details
+- Dynamic search and category filtering
+- Semester-level academic performance summaries
+- Credit-weighted percentage averages
+- GPA calculations based on recorded academic grade points
+- Responsive desktop and mobile layouts
+
+### Coursework Architecture
+
+| File | Purpose |
+|---|---|
+| `coursework.html` | Academic coursework page |
+| `data/courses.json` | Structured academic records |
+| `js/coursework.js` | Dynamic rendering, filtering and academic calculations |
+| `css/coursework.css` | Coursework-specific responsive styling |
+
+The coursework catalogue uses vanilla JavaScript and JSON without
+requiring external libraries or a backend service.
+
+Academic statistics are calculated from the complete semester records
+and remain independent of active search and category filters.
+
+Course summaries are based on official course outlines. Individual
+grades and grade points are based on personal academic records.
+Calculated statistics are provided for informational purposes and
+do not constitute an official academic transcript.
